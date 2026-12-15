@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swarm-task-dag-deadlock-checker"
+version = "0.1.0"
+description = "Validates multi-agent task dependency DAGs for cycles, orphaned handoffs, shared-resource lock conflicts, and critical-path latency bounds via topological analysis"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+swarm-task-dag-deadlock-checker = "swarm_task_dag_deadlock_checker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["swarm_task_dag_deadlock_checker*"]
